@@ -147,26 +147,30 @@ Agrupa los 609 872 ingresantes 2025 por institución, programa, campo amplio, de
 **Estructura del repositorio:** `data/raw` (datasets iniciales) · `data/final` (dataset final) · `sql` (scripts) · `db` (base SQLite) · `notebooks` · `figuras` · `tuni_utils.py`.
 
 ### 4.1 Descripción de las visualizaciones
-| # | Librería | Tipo | Qué muestra |
-| V1 | Matplotlib | Barras horizontales | Ingresantes 2025 por campo amplio. Ciencias Administrativas y Derecho concentra 178 726 (29,3 %), seguida de Ingeniería, Industria y Construcción (17,3 %) y Salud y bienestar (15,7 %) |
-| V2 | Matplotlib | Barras horizontales | Las 15 instituciones con más ingresantes, coloreadas por gestión. Lidera la Universidad Tecnológica del Perú (113 766); la única pública del top 15 es la Universidad Nacional Mayor de San Marcos (11 930) |
-| V3 | Matplotlib | Barras apiladas al 100 % | % de mujeres y hombres por campo amplio; la línea punteada marca la paridad. Salud y bienestar tiene 73,3 % de mujeres y Tecnología de la Información y la Comunicación, 14,5 % |
-| V4 | Matplotlib | Histograma | Edad de ingreso a pregrado según gestión. La mediana es 18 años en las públicas y 19 en las privadas, que además reciben más ingresantes adultos |
-| V5 | Bokeh | Mapa interactivo | Los 505 locales con coordenadas; el tamaño indica el número de programas y el color, la gestión |
-| V6 | Bokeh | Barras apiladas interactivas | Ingresantes por departamento y gestión. Lima concentra el 48,8 % |
-| V7 | Plotly | Treemap | Jerarquía gestión → campo amplio → institución según número de ingresantes |
-| V8 | Plotly | Dispersión (IA) | Instituciones según su oferta (BD) e ingresantes (CSV), coloreadas por el grupo asignado por K-Means, en escala logarítmica |
-| V9 | PyGWalker | Explorador interactivo | Interfaz de arrastrar y soltar sobre el resumen del dataset final (ejemplo: ingresantes por campo amplio y gestión) |
 
-![V1](https://raw.githubusercontent.com/USUARIO/tuni-ia-proyecto/main/figuras/v1_campos_amplios.png)
-![V2](https://raw.githubusercontent.com/USUARIO/tuni-ia-proyecto/main/figuras/v2_top_instituciones_2025.png)
-![V3](https://raw.githubusercontent.com/USUARIO/tuni-ia-proyecto/main/figuras/v3_sexo_por_campo.png)
-![V4](https://raw.githubusercontent.com/USUARIO/tuni-ia-proyecto/main/figuras/v4_edad_ingreso.png)
-![V5](https://raw.githubusercontent.com/USUARIO/tuni-ia-proyecto/main/figuras/v5_mapa_locales.png)
-![V6](https://raw.githubusercontent.com/USUARIO/tuni-ia-proyecto/main/figuras/v6_departamentos.png)
-![V7](https://raw.githubusercontent.com/USUARIO/tuni-ia-proyecto/main/figuras/v7_treemap.png)
-![V8](https://raw.githubusercontent.com/USUARIO/tuni-ia-proyecto/main/figuras/v8_clusters_kmeans.png)
-![V9](https://raw.githubusercontent.com/USUARIO/tuni-ia-proyecto/main/figuras/v9_pygwalker.png)
+| # | Librería | Tipo | Qué muestra |
+|---|---|---|---|
+| V1 | Matplotlib | Barras horizontales | Ingresantes 2025 por campo amplio. Ciencias Administrativas y Derecho concentra 178 726 (29,3 %), seguida de Ingeniería, Industria y Construcción (17,3 %) y Salud y bienestar (15,7 %). |
+| V2 | Matplotlib | Barras horizontales | Las 15 instituciones con más ingresantes, coloreadas por gestión. Lidera la Universidad Tecnológica del Perú (113 766); la única pública del top 15 es la Universidad Nacional Mayor de San Marcos (11 930). |
+| V3 | Matplotlib | Barras apiladas al 100 % | Porcentaje de mujeres y hombres por campo amplio; la línea punteada marca la paridad. Salud y bienestar tiene 73,3 % de mujeres y Tecnología de la Información y la Comunicación, 14,5 %. |
+| V4 | Matplotlib | Histograma | Edad de ingreso a pregrado según gestión. La mediana es 18 años en las públicas y 19 en las privadas, que además reciben más ingresantes adultos. |
+| V5 | Bokeh | Mapa interactivo | Los 505 locales con coordenadas; el tamaño indica el número de programas y el color, la gestión. |
+| V6 | Bokeh | Barras apiladas interactivas | Ingresantes por departamento y gestión. Lima concentra el 48,8 %. |
+| V7 | Plotly | Treemap | Jerarquía gestión → campo amplio → institución según número de ingresantes. |
+| V8 | Plotly | Dispersión (IA) | Instituciones según su oferta (BD) e ingresantes (CSV), coloreadas por el grupo asignado por K-Means, en escala logarítmica. |
+| V9 | PyGWalker | Explorador interactivo | Interfaz de arrastrar y soltar sobre el resumen del dataset final (ejemplo: ingresantes por campo amplio y gestión). |
+
+### Visualizaciones
+
+![V1](figuras/V1.png)
+![V2](figuras/V2.png)
+![V3](figuras/V3.png)
+![V4](figuras/V4.png)
+![V5](figuras/V5.png)
+![V6](figuras/V6.png)
+![V7](figuras/V7.png)
+![V8](figuras/V8.png)
+![V9](figuras/V9.png)
 
 Las versiones interactivas (HTML) están en la carpeta `figuras/` del repositorio.
 
