@@ -5,18 +5,9 @@
 ---
 
 ## 1. Introducción
-
-La Ley N.° 30220, Ley Universitaria, publicada en el diario oficial *El Peruano* el 9 de julio de 2014, regula a las universidades del país y crea la Superintendencia Nacional de Educación Superior Universitaria (Sunedu). Dentro de ese marco, la Sunedu mantiene TUNI.pe, una plataforma que reúne y almacena la información del sistema universitario producida en sus procesos. Su propósito es que la ciudadanía acceda a datos útiles para tomar decisiones y que las instituciones publiquen su información de manera oportuna y transparente (Sunedu, 2025).
-
-TUNI.pe pone a disposición, en su sección de base de datos, archivos descargables sobre postulantes, ingresantes, matriculados, egresados, docentes, grados y títulos, y la oferta universitaria (Sunedu, s. f.). Las instituciones reportan la información académica mediante el Sistema de Información Universitaria (SIU) (Sunedu, 2025). Al tratarse de datos abiertos, es posible analizarlos con herramientas de ciencia de datos para entender cómo se distribuyen la oferta y la demanda universitaria.
+Para el presente proyecto, utilizaremos la plataforma TUNI.pe, la cual pone a disposición datos de las universidades del Perú. En su sección de base de datos, archivos descargables sobre postulantes, ingresantes, matriculados, egresados, docentes, grados y títulos, y la oferta universitaria (Sunedu, s. f.). Las instituciones reportan la información académica mediante el Sistema de Información Universitaria (SIU) (Sunedu, 2025). Al tratarse de datos abiertos, es posible analizarlos con herramientas de ciencia de datos para entender cómo se distribuyen la oferta y la demanda universitaria.
 
 **Objetivo general:** desarrollar una aplicación de análisis de datos e inteligencia artificial, construida con librerías de software libre y herramientas colaborativas (Jupyter/Google Colab y GitHub), que integre dos fuentes de TUNI.pe correspondientes a 2025: los ingresantes, provenientes de un archivo CSV, y la oferta universitaria, almacenada en una base de datos relacional.
-
-**Objetivos específicos:**
-1. Diseñar y poblar una base de datos relacional (SQLite) con la oferta universitaria, normalizada en las entidades institución, programa y local de estudios.
-2. Consumir con pandas el dataset de ingresantes (CSV) y la base de datos, e integrarlos en un dataset final.
-3. Generar visualizaciones con Matplotlib, Bokeh, Plotly y PyGWalker.
-4. Aplicar un modelo de aprendizaje no supervisado (K-Means) para identificar perfiles de instituciones.
 
 ## 2. Marco teórico de las tecnologías y librerías usadas
 
@@ -27,7 +18,7 @@ Python es un lenguaje de alto nivel y de propósito general que se ha convertido
 Un notebook de Jupyter es un documento que combina texto explicativo, código ejecutable y sus resultados, lo que permite publicar un procedimiento computacional que otras personas pueden leer y reproducir (Kluyver et al., 2016). Google Colab ofrece notebooks de Jupyter alojados en la nube, sin instalación y con recursos de cómputo gratuitos; como su máquina virtual no se conserva entre sesiones, se recomienda que el propio notebook instale las librerías y obtenga los archivos que necesita (Google, s. f.). Por eso los notebooks del proyecto detectan si se ejecutan en Colab y, en ese caso, clonan el repositorio e instalan las dependencias; en local (Jupyter Lab o VS Code) usan directamente la carpeta del proyecto.
 
 ### 2.3 pandas
-pandas es una librería de estructuras de datos y herramientas estadísticas para trabajar con conjuntos de datos en memoria; surgió en el contexto de las finanzas cuantitativas con la idea de hacer de Python un entorno práctico para la computación estadística (McKinney, 2010). Se distribuye con licencia BSD-3 (The pandas development team, 2020). En el proyecto se usó para leer los archivos, ejecutar consultas SQL (`read_sql_query`), limpiar, unir (`merge`), agrupar (`groupby`) y exportar los datos.
+Pandas es una librería de estructuras de datos y herramientas estadísticas para trabajar con conjuntos de datos en memoria; surgió en el contexto de las finanzas cuantitativas con la idea de hacer de Python un entorno práctico para la computación estadística (McKinney, 2010). Se distribuye con licencia BSD-3 (The pandas development team, 2020). En el proyecto se usó para leer los archivos, ejecutar consultas SQL (`read_sql_query`), limpiar, unir (`merge`), agrupar (`groupby`) y exportar los datos.
 
 ### 2.4 Bases de datos relacionales y SQLite
 En una base de datos relacional la información se organiza en tablas vinculadas mediante claves primarias y foráneas. SQLite es una librería que implementa un motor SQL autocontenido, sin servidor, sin configuración y transaccional, cuyo código es de dominio público; una base completa, con tablas, índices, *triggers* y vistas, se guarda en un solo archivo (SQLite, s. f.). Estas características la hacen adecuada para un proyecto reproducible.
@@ -53,19 +44,18 @@ GitHub aloja repositorios Git y ofrece en cada repositorio una wiki para documen
 ## 3. Descripción de los datasets usados
 
 ### 3.1 Fuente y delimitación temporal
-Ambos datasets se descargaron de la sección de base de datos de TUNI.pe (https://tuni.pe/datos) el 27 de noviembre de 2026. Según la nota de esa página, los datos corresponden a las instituciones que reportaron correctamente su información al SIU hasta el 5 de febrero de 2026, y la oferta universitaria está actualizada al 6 de febrero de 2026 (Sunedu, s. f.). La oferta universitaria figura en la página con el periodo "Sin periodo".
+Ambos datasets se descargaron de la sección de base de datos de TUNI.pe (https://tuni.pe/datos). Según la nota de la página, los datos corresponden a las instituciones que reportaron correctamente su información al SIU hasta el 5 de febrero de 2026, y la oferta universitaria está actualizada al 6 de febrero de 2026 (Sunedu, s. f.).
 
-Como la oferta es una fotografía a una fecha de corte y no contiene periodos académicos, **el análisis se limitó a los ingresantes de 2025**, el año más reciente disponible. Así ambas fuentes describen el mismo momento del sistema y se evita cruzar ingresantes de años anteriores con programas que ya no se ofrecen o que todavía no existían.
+El análisis se limitó a los ingresantes de 2025, el año más reciente disponible. Así ambas fuentes describen el mismo momento del sistema y se evita cruzar ingresantes de años anteriores con programas que ya no se ofrecen o que todavía no existían.
 
 **Limitación:** solo se incluyen las instituciones que reportaron su información al SIU dentro del plazo de corte (Sunedu, s. f.).
 
 ### 3.2 Dataset 1 — Ingresantes 2025 (origen: archivo CSV)
-- **Archivo:** `data/raw/ingresante_2025.csv.zip` (contiene `ingresante_2025.csv`, 189 MB, separado por `|`, codificación Latin-1).
+- Contiene `ingresante_2025.csv`, 189 MB, separado por `|`, codificación Latin-1.
 - **Registros:** 609 872 ingresantes, todos del año 2025.
 - **Unidad de análisis:** persona admitida en una institución, un programa y un año académico determinados (Sunedu, 2025). Una misma persona puede aparecer más de una vez si ingresó a varios programas.
 
 | Variable usada | Descripción |
-|---|---|
 | `codigo_inei` | Código INEI de la institución (parte de la clave de cruce con la base de datos) |
 | `nombre_entidad`, `tipo_entidad` | Nombre y tipo de institución |
 | `tipo_gestion` | Público o privado |
@@ -81,10 +71,10 @@ Como la oferta es una fotografía a una fecha de corte y no contiene periodos ac
 El archivo también contiene variables sobre discapacidad, nacionalidad y lugar de nacimiento; no se usaron porque no forman parte de los objetivos del trabajo.
 
 ### 3.3 Dataset 2 — Oferta universitaria (origen: base de datos SQLite)
-- **Archivo fuente:** `data/raw/oferta_universitaria.csv.zip` (contiene `institucional.csv`, 12 758 filas y 27 columnas), cargado en `db/tuni.db`.
+- Contiene `institucional.csv`, 12 758 filas y 27 columnas), cargado en `db/tuni.db`.
 - **Scripts:** `sql/01_schema.sql` (creación), `sql/02_inserts.sql` (inserción) y `sql/03_consultas.sql` (consultas).
 
-**Problema de calidad encontrado:** el CSV oficial usa la coma como separador de campos y, a la vez, como separador decimal (por ejemplo, `5,00` años o `-77,0844` de longitud), sin comillas; además, algunos nombres y direcciones contienen comas. Por eso las filas tienen entre 27 y 42 campos y `pandas.read_csv` no puede leerlo correctamente. Se resolvió con una expresión regular (`leer_oferta()` en `tuni_utils.py`) anclada en los campos de formato conocido (códigos, nivel académico, SI/NO, coordenadas y ubigeo). Se reconocieron las 12 758 filas, sin ninguna rechazada.
+**Problema de calidad:** el CSV oficial usa la coma como separador de campos y, a la vez, como separador decimal (por ejemplo, `5,00` años o `-77,0844` de longitud), sin comillas; además, algunos nombres y direcciones contienen comas. Por eso las filas tienen entre 27 y 42 campos y `pandas.read_csv` no puede leerlo correctamente. Se resolvió con una expresión regular (`leer_oferta()` en `tuni_utils.py`) anclada en los campos de formato conocido (códigos, nivel académico, SI/NO, coordenadas y ubigeo). Se reconocieron las 12 758 filas, sin ninguna rechazada.
 
 **Modelo de datos.** El archivo plano repite los datos de la institución en cada fila de programa y local. Para eliminar esa redundancia se normalizó en este modelo. El código SIU del programa se repite entre instituciones (el mismo código aparece hasta en 135 instituciones), así que la clave del programa combina institución y código.
 
@@ -132,7 +122,6 @@ erDiagram
 ```
 
 | Tabla | Registros |
-|---|---|
 | institucion | 149 |
 | programa | 7 806 |
 | local_estudio | 509 |
@@ -141,7 +130,7 @@ erDiagram
 De las 149 instituciones, 101 son universidades (52 privadas y 49 públicas), 42 escuelas superiores, 4 institutos y 2 escuelas de posgrado; 103 figuran como licenciadas y 46 como creadas por ley. Además de las tablas se crearon dos vistas (`v_resumen_institucion` y `v_oferta_completa`), cinco índices y restricciones `CHECK`, por ejemplo, coordenadas dentro del territorio peruano.
 
 ### 3.4 Dataset final
-`data/final/dataset_final.csv` (9 539 filas, 1,8 MB) agrupa los 609 872 ingresantes 2025 por institución, programa, campo amplio, departamento y sexo, con el número de ingresantes y la edad promedio. Incorpora variables de la base de datos: duración del programa, número de programas y de locales de la institución, y si el programa existe en la oferta. Se verificó que la suma de ingresantes del dataset final es igual al número de registros limpios. Adicionalmente, `data/final/perfil_instituciones_clusters.csv` guarda el resultado del modelo K-Means.
+Agrupa los 609 872 ingresantes 2025 por institución, programa, campo amplio, departamento y sexo, con el número de ingresantes y la edad promedio. Incorpora variables de la base de datos: duración del programa, número de programas y de locales de la institución, y si el programa existe en la oferta. Se verificó que la suma de ingresantes del dataset final es igual al número de registros limpios. Adicionalmente, `data/final/perfil_instituciones_clusters.csv` guarda el resultado del modelo K-Means.
 
 ## 4. Descripción de los pasos realizados
 
@@ -158,9 +147,7 @@ De las 149 instituciones, 101 son universidades (52 privadas y 49 públicas), 42
 **Estructura del repositorio:** `data/raw` (datasets iniciales) · `data/final` (dataset final) · `sql` (scripts) · `db` (base SQLite) · `notebooks` · `figuras` · `tuni_utils.py`.
 
 ### 4.1 Descripción de las visualizaciones
-
 | # | Librería | Tipo | Qué muestra |
-|---|---|---|---|
 | V1 | Matplotlib | Barras horizontales | Ingresantes 2025 por campo amplio. Ciencias Administrativas y Derecho concentra 178 726 (29,3 %), seguida de Ingeniería, Industria y Construcción (17,3 %) y Salud y bienestar (15,7 %) |
 | V2 | Matplotlib | Barras horizontales | Las 15 instituciones con más ingresantes, coloreadas por gestión. Lidera la Universidad Tecnológica del Perú (113 766); la única pública del top 15 es la Universidad Nacional Mayor de San Marcos (11 930) |
 | V3 | Matplotlib | Barras apiladas al 100 % | % de mujeres y hombres por campo amplio; la línea punteada marca la paridad. Salud y bienestar tiene 73,3 % de mujeres y Tecnología de la Información y la Comunicación, 14,5 % |
