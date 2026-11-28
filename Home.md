@@ -162,7 +162,7 @@ Agrupa los 609 872 ingresantes 2025 por institución, programa, campo amplio, de
 
 ### Visualizaciones
 
-![V1](figuras/V1.png)
+![V1](../figuras/V1.png)
 ![V2](figuras/V2.png)
 ![V3](figuras/V3.png)
 ![V4](figuras/V4.png)
