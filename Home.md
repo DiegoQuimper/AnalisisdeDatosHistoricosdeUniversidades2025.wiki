@@ -1,6 +1,6 @@
 # Oferta universitaria e ingresantes 2025 del Perú: aplicación de IA con datos abiertos de TUNI.pe (Sunedu)
 
-**Curso:** Herramientas para IA · **Maestría en Inteligencia Artificial Aplicada** · **Autor:** Diego Alonso Quimper Villasante · **Fecha:** noviembre de 2026
+**Curso:** Herramientas para IA · **Maestría en Inteligencia Artificial Aplicada** · **Autores:** Diego Quimper Villasante y Alexandra Zuñiga Huanca · **Fecha:** noviembre de 2026
 **Repositorio:** https://github.com/DiegoQuimper/AnalisisdeDatosHistoricosdeUniversidades2025
 ---
 
@@ -156,23 +156,8 @@ Agrupa los 609 872 ingresantes 2025 por institución, programa, campo amplio, de
 | V4 | Matplotlib | Histograma | Edad de ingreso a pregrado según gestión. La mediana es 18 años en las públicas y 19 en las privadas, que además reciben más ingresantes adultos. |
 | V5 | Bokeh | Mapa interactivo | Los 505 locales con coordenadas; el tamaño indica el número de programas y el color, la gestión. |
 | V6 | Bokeh | Barras apiladas interactivas | Ingresantes por departamento y gestión. Lima concentra el 48,8 %. |
-| V7 | Plotly | Treemap | Jerarquía gestión → campo amplio → institución según número de ingresantes. |
-| V8 | Plotly | Dispersión (IA) | Instituciones según su oferta (BD) e ingresantes (CSV), coloreadas por el grupo asignado por K-Means, en escala logarítmica. |
-| V9 | PyGWalker | Explorador interactivo | Interfaz de arrastrar y soltar sobre el resumen del dataset final (ejemplo: ingresantes por campo amplio y gestión). |
-
-### Visualizaciones
-
-![V1](../figuras/V1.png)
-![V2](../figuras/V2.png)
-![V3](../figuras/V3.png)
-![V4](../figuras/V4.png)
-![V5](../figuras/V5.html)
-![V6](figuras/V6.png)
-![V7](figuras/V7.png)
-![V8](figuras/V8.png)
-![V9](figuras/V9.png)
-
-Las versiones interactivas (HTML) están en la carpeta `figuras/` del repositorio.
+| V7 | Plotly | Dispersión (IA) | Instituciones según su oferta (BD) e ingresantes (CSV), coloreadas por el grupo asignado por K-Means, en escala logarítmica. |
+| V8 | PyGWalker | Explorador interactivo | Interfaz de arrastrar y soltar sobre el resumen del dataset final (ejemplo: ingresantes por campo amplio y gestión). |
 
 ## 5. Conclusiones
 
