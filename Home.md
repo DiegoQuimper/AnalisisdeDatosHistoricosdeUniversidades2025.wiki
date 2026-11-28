@@ -148,16 +148,23 @@ Agrupa los 609 872 ingresantes 2025 por institución, programa, campo amplio, de
 
 ### 4.1 Descripción de las visualizaciones
 
-| # | Librería | Tipo | Qué muestra |
-|---|---|---|---|
-| V1 | Matplotlib | Barras horizontales | Ingresantes 2025 por campo amplio. Ciencias Administrativas y Derecho concentra 178 726 (29,3 %), seguida de Ingeniería, Industria y Construcción (17,3 %) y Salud y bienestar (15,7 %). |
-| V2 | Matplotlib | Barras horizontales | Las 15 instituciones con más ingresantes, coloreadas por gestión. Lidera la Universidad Tecnológica del Perú (113 766); la única pública del top 15 es la Universidad Nacional Mayor de San Marcos (11 930). |
-| V3 | Matplotlib | Barras apiladas al 100 % | Porcentaje de mujeres y hombres por campo amplio; la línea punteada marca la paridad. Salud y bienestar tiene 73,3 % de mujeres y Tecnología de la Información y la Comunicación, 14,5 %. |
-| V4 | Matplotlib | Histograma | Edad de ingreso a pregrado según gestión. La mediana es 18 años en las públicas y 19 en las privadas, que además reciben más ingresantes adultos. |
-| V5 | Bokeh | Mapa interactivo | Los 505 locales con coordenadas; el tamaño indica el número de programas y el color, la gestión. |
-| V6 | Bokeh | Barras apiladas interactivas | Ingresantes por departamento y gestión. Lima concentra el 48,8 %. |
-| V7 | Plotly | Dispersión (IA) | Instituciones según su oferta (BD) e ingresantes (CSV), coloreadas por el grupo asignado por K-Means, en escala logarítmica. |
-| V8 | PyGWalker | Explorador interactivo | Interfaz de arrastrar y soltar sobre el resumen del dataset final (ejemplo: ingresantes por campo amplio y gestión). |
+
+## 4.1. Descripción de las visualizaciones
+
+En esta sección se describen las visualizaciones desarrolladas durante el análisis de los datos de ingresantes 2025 y la oferta universitaria. Se presenta el propósito de cada gráfica, la herramienta utilizada y los principales aspectos que permite analizar.
+
+| Código | Librería | Tipo de visualización | Descripción |
+|:---:|---|---|---|
+| V1 | Matplotlib | Barras horizontales | Cantidad de ingresantes por campo amplio de estudio. |
+| V2 | Matplotlib | Barras horizontales | Las 15 instituciones con mayor cantidad de ingresantes, diferenciadas por tipo de gestión. |
+| V3 | Matplotlib | Barras apiladas al 100 % | Distribución porcentual de mujeres y hombres según campo amplio de estudio. |
+| V4 | Matplotlib | Histograma | Distribución de las edades de ingreso a pregrado según tipo de gestión. |
+| V5 | Bokeh | Mapa interactivo | Distribución geográfica de los 505 locales universitarios, considerando su oferta académica y tipo de gestión. |
+| V6 | Bokeh | Barras apiladas interactivas | Cantidad de ingresantes por departamento y tipo de gestión. |
+| V7 | Plotly | Treemap | Jerarquía de ingresantes según gestión, campo amplio e institución. |
+| V8 | Plotly | Gráfico de dispersión | Relación entre la oferta universitaria y la cantidad de ingresantes, considerando los grupos identificados mediante K-Means. |
+| V9 | PyGWalker | Explorador interactivo | Exploración del dataset final mediante una interfaz de análisis basada en arrastrar y soltar variables. |
+
 
 ## 5. Conclusiones
 
