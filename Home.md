@@ -156,14 +156,13 @@ En esta sección se describen las visualizaciones desarrolladas durante el anál
 | Código | Librería | Tipo de visualización | Descripción |
 |:---:|---|---|---|
 | V1 | Matplotlib | Barras horizontales | Cantidad de ingresantes por campo amplio de estudio. |
-| V2 | Matplotlib | Barras horizontales | Las 15 instituciones con mayor cantidad de ingresantes, diferenciadas por tipo de gestión. |
+| V2 | Matplotlib | Barras horizontales | Las 15 instituciones con mayor cantidad de ingresantes, diferenciadas por tipo de gestión (privada o pública). |
 | V3 | Matplotlib | Barras apiladas al 100 % | Distribución porcentual de mujeres y hombres según campo amplio de estudio. |
 | V4 | Matplotlib | Histograma | Distribución de las edades de ingreso a pregrado según tipo de gestión. |
 | V5 | Bokeh | Mapa interactivo | Distribución geográfica de los 505 locales universitarios, considerando su oferta académica y tipo de gestión. |
 | V6 | Bokeh | Barras apiladas interactivas | Cantidad de ingresantes por departamento y tipo de gestión. |
-| V7 | Plotly | Treemap | Jerarquía de ingresantes según gestión, campo amplio e institución. |
-| V8 | Plotly | Gráfico de dispersión | Relación entre la oferta universitaria y la cantidad de ingresantes, considerando los grupos identificados mediante K-Means. |
-| V9 | PyGWalker | Explorador interactivo | Exploración del dataset final mediante una interfaz de análisis basada en arrastrar y soltar variables. |
+| V7 | Plotly | Gráfico de dispersión | Relación entre la oferta universitaria y la cantidad de ingresantes, considerando los grupos identificados mediante K-Means. |
+| V8 | PyGWalker | Explorador interactivo | Exploración del dataset final mediante una interfaz de análisis basada en arrastrar y soltar variables. |
 
 
 ## 5. Conclusiones
