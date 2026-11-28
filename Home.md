@@ -163,10 +163,10 @@ Agrupa los 609 872 ingresantes 2025 por institución, programa, campo amplio, de
 ### Visualizaciones
 
 ![V1](../figuras/V1.png)
-![V2](figuras/V2.png)
-![V3](figuras/V3.png)
-![V4](figuras/V4.png)
-![V5](figuras/V5.png)
+![V2](../figuras/V2.png)
+![V3](../figuras/V3.png)
+![V4](../figuras/V4.png)
+![V5](../figuras/V5.html)
 ![V6](figuras/V6.png)
 ![V7](figuras/V7.png)
 ![V8](figuras/V8.png)
@@ -196,43 +196,23 @@ Las versiones interactivas (HTML) están en la carpeta `figuras/` del repositori
 ## 6. Bibliografía
 
 Bokeh. (s. f.). *Bokeh* [Repositorio de software]. GitHub. https://github.com/bokeh/bokeh
-
 Bokeh Development Team. (2018). *Bokeh: Python library for interactive visualization*. https://bokeh.pydata.org/en/latest/
-
 GitHub. (s. f.-a). *About large files on GitHub*. GitHub Docs. https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github
-
 GitHub. (s. f.-b). *About wikis*. GitHub Docs. https://docs.github.com/en/communities/documenting-your-project-with-wikis/about-wikis
-
 Google. (s. f.). *Colaboratory: Frequently asked questions*. https://research.google.com/colaboratory/faq.html
-
 Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering, 9*(3), 90–95. https://doi.org/10.1109/MCSE.2007.55
-
 Instituto Nacional de Estadística e Informática. (2022). *Clasificador Nacional de Programas e Instituciones de Educación Superior Universitaria, Pedagógica, Tecnológica y Técnico Productiva 2022*. https://cdn.www.gob.pe/uploads/document/file/6049172/5355494-clasificador-nacional-de-programas-e-instituciones-de-educacion-superior-y-tecnico-productiva-2022.pdf
-
 Kanaries. (s. f.). *PyGWalker* [Repositorio de software]. GitHub. https://github.com/Kanaries/pygwalker
-
 Kluyver, T., Ragan-Kelley, B., Pérez, F., Granger, B., Bussonnier, M., Frederic, J., Kelley, K., Hamrick, J., Grout, J., Corlay, S., Ivanov, P., Avila, D., Abdalla, S., Willing, C., & Jupyter Development Team. (2016). Jupyter Notebooks – a publishing format for reproducible computational workflows. En F. Loizides & B. Schmidt (Eds.), *Positioning and power in academic publishing: Players, agents and agendas* (pp. 87–90). IOS Press. https://doi.org/10.3233/978-1-61499-649-1-87
-
 Ley N.° 30220, Ley Universitaria. (2014, 9 de julio). Diario Oficial *El Peruano*.
-
 McKinney, W. (2010). Data structures for statistical computing in Python. En S. van der Walt & J. Millman (Eds.), *Proceedings of the 9th Python in Science Conference* (pp. 56–61). https://doi.org/10.25080/Majora-92bf1922-00a
-
 Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., & Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*(85), 2825–2830. http://jmlr.org/papers/v12/pedregosa11a.html
-
 Plotly. (s. f.). *plotly.py* [Repositorio de software]. GitHub. https://github.com/plotly/plotly.py
-
 Plotly Technologies Inc. (2015). *Collaborative data science*. https://plot.ly
-
 Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. *Journal of Computational and Applied Mathematics, 20*, 53–65. https://doi.org/10.1016/0377-0427(87)90125-7
-
 scikit-learn developers. (s. f.). *sklearn.cluster.KMeans*. https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html
-
 SQLite. (s. f.). *About SQLite*. https://sqlite.org/about.html
-
 Stan, A. (2026, 19 de junio). *10 most popular Python data visualization libraries in 2026*. Index.dev. https://www.index.dev/blog/python-data-visualization-library
-
 Superintendencia Nacional de Educación Superior Universitaria. (2025). *Ficha técnica TUNI.pe*. https://portalapi.tuni.pe/api/file/ver-pdf?nombre=ficha-tuni-2025
-
 Superintendencia Nacional de Educación Superior Universitaria. (s. f.). *Base de datos* [Conjunto de datos]. TUNI.pe. Recuperado el 27 de noviembre de 2026, de https://tuni.pe/datos
-
 The pandas development team. (2020). *pandas-dev/pandas: Pandas* [Software]. Zenodo. https://doi.org/10.5281/zenodo.3509134
